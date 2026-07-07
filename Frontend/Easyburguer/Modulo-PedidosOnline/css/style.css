@@ -1,0 +1,189 @@
+/* =========================
+   globales 
+========================= */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   cabecera-- header
+========================= */
+
+header {
+    background-color: black;
+    display: flex;
+    gap: 15px;
+    padding: 20px 40px;
+    align-items: center;
+}
+
+h1 {
+    color: orange;
+    font-size: 25px;
+}
+
+/* =========================
+   barra de navegacion - NAV
+========================= */
+
+nav {
+    background-color: white;
+    padding: 15px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    background-color: orange;
+    padding: 5px 15px;
+
+
+    font-size: 18px;
+}
+
+nav a:hover {
+    color: yellow;
+    box-shadow: 0 0 50px orange;
+}
+
+/* =========================
+   MAIN
+========================= */
+.contenedor- h2 {
+    font-size: 30px;
+}
+.contenedor- h3 {
+    font-size: 17px;
+    color: black;
+}
+
+main {
+    background-color: beige;
+    padding: 30px;
+}
+
+/* =========================
+  todo lo que tiene que ver con  PRODUCTOS
+========================= */
+
+.contenedor-productos {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card-producto {
+    border: 1px solid lightgray;
+    text-align: center;
+    padding: 20px;
+    border-radius: 15px;
+    width: 250px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+.card-producto h3 {
+    font-size: 25px;
+}
+
+.card-producto h3:hover {
+    color: orange;
+}
+.card-producto:hover {
+    transform: translateY(-8px);
+}
+
+.card-producto img {
+    width: 100%;
+    border-radius: 10px;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+button {
+    background-color: orange;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+
+}
+
+button:hover {
+    background-color: yellow;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background-color: black;
+    padding: 40px;
+    color: white;
+}
+
+.contenedor-footer {
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+}
+
+.footer-columna {
+    width: 30%;
+}
+
+.footer-columna h3 {
+    color: orange;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+footer a:hover {
+    color: orange;
+}
+hr {
+    margin: 20px 0;
+    border: 1px solid #333;
+}
+
+.copyrigth {
+    text-align: center;
+    font-size: 14px;
+}
+/* =========================
+   nose para que esto pero va de ultimo
+========================= */
+
+@media (max-width: 768px) {
+
+    .contenedor-productos {
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
+
