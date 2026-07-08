@@ -17,3 +17,4 @@ celular varchar(14) not null,
 contrasena varchar (255) not null,
 rol enum("Administrador", "Cliente", "Empleado") not null,
 direccion varchar (200) not null,
+);
