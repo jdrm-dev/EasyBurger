@@ -34,7 +34,7 @@ references pedido(id_pedido);
 alter table detalle_pedido
 add constraint fk_detalle_producto
 foreign key (id_producto)
-references producto(id_producto),
+references producto(id_producto);
 
 
 --tabla factura
