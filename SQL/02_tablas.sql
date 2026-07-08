@@ -47,9 +47,70 @@ create table cupon(
 
     id_cupon int auto_increment primary key,
     codigo varchar (20) unique not null,
-    tipo_descuento enum ('Porcentaje', 'Valor_fijo') not null,
+    tipo_descuento enum ('Porcentaje', 'Valor fijo') not null,
     descuento decimal (5,2) not null,
     vencimiento date not null,
     estado enum ('Vigente', 'Vencido') not null
+);
 
+--tabla pedido
+
+create table pedido (
+
+    id_pedido int auto_increment primary key,
+    fecha datetime not null,
+    tipo enum ('Fisico', 'Online', 'Para llevar') not null,
+    estado enum ('En proceso', 'En camino', 'Entregado'),
+    id_usuario_cliente int,
+    id_usuario_empleado int,
+    id_mesa int
+);
+
+--tabla detalle_pedido
+
+create table detalle_pedido(
+
+    id_detalle int auto_increment primary key,
+    cantidad int not null, 
+    precio_unitario decimal (10,2) not null,
+    adiciones varchar(200),
+    id_pedido int,
+    id_producto int
+);
+
+--tabla factura
+
+create table factura(
+
+    id_factura int auto_increment primary key,
+    fecha datetime not null,
+    subtotal decimal (10,2) not null,
+    descuento decimal (10,2) not null,
+    total decimal (10,2) not null,
+    id_pedido int,
+    id_usuario_empleado int,
+    id_cupon int
+);
+
+--tabla pago
+
+create table pago(
+
+    id_pago int auto_increment primary key,
+    metodo_pago enum ('Efectivo', 'Transferencia', 'Qr', 'Tarjeta Debito', 'Tarjeta Credito') not null,
+    monto decimal (10,2) not null,
+    fecha datetime not null,
+    estado enum ('Pagado', 'Pendiente') not null,
+    id_factura int
+);
+
+--tabla calificacion
+
+create table calificacion(
+    
+    id_calificacion int auto_increment primary key,
+    estrellas enum ('1', '2', '3', '4', '5') not null,
+    comentario text,
+    fecha datetime not null,
+    id_pedido int
 );
