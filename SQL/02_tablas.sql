@@ -1,12 +1,12 @@
---=======================================================================
+/*=======================================================================
 --Archivo: 02_tablas.sql
 --Proyecto: EasyBurger
 --Autores: Jair Rodriguez y Sebastian Caballero
 --Fecha: 7-7-26
 --Descripcion: creacion de las tablas de la bd
---=======================================================================
+--=======================================================================*/
 
---tabla usuarios
+-- tabla usuarios
 
 create table usuario(
     id_usuario int auto_increment primary key,
@@ -21,7 +21,7 @@ create table usuario(
     direccion varchar (200)
 );
 
---tabla mesa
+-- tabla mesa
 
 create table mesa (
     id_mesa int primary key,
@@ -29,7 +29,7 @@ create table mesa (
     estado enum ('Disponible', 'Ocupada') not null
 );
 
---tabla producto
+-- tabla producto
 
 create table producto(
     id_producto int auto_increment primary key,
@@ -41,7 +41,7 @@ create table producto(
     disponible boolean default true not null
 );
 
---tabla cupon
+-- tabla cupon
 
 create table cupon(
 
@@ -53,7 +53,7 @@ create table cupon(
     estado enum ('Vigente', 'Vencido') not null
 );
 
---tabla pedido
+-- tabla pedido
 
 create table pedido (
 
@@ -66,7 +66,7 @@ create table pedido (
     id_mesa int
 );
 
---tabla detalle_pedido
+-- tabla detalle_pedido
 
 create table detalle_pedido(
 
@@ -78,7 +78,7 @@ create table detalle_pedido(
     id_producto int
 );
 
---tabla factura
+-- tabla factura
 
 create table factura(
 
@@ -92,7 +92,7 @@ create table factura(
     id_cupon int
 );
 
---tabla pago
+-- tabla pago
 
 create table pago(
 
@@ -104,7 +104,7 @@ create table pago(
     id_factura int
 );
 
---tabla calificacion
+-- tabla calificacion
 
 create table calificacion(
     
