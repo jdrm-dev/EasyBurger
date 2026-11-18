@@ -142,40 +142,39 @@ public class VProducto extends JPanel {
         }
     }
 
-    private void guardarProducto() {
-        if (txtCodigo.getText().trim().isEmpty() || txtNombre.getText().trim().isEmpty() || txtPrecio.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Complete los campos obligatorios.", "Atención", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
-        try {
-            Producto p = new Producto();
-            p.setCodigo(txtCodigo.getText().trim());
-            p.setNombreProducto(txtNombre.getText().trim());
-            p.setDescripcion(txtDescripcion.getText().trim());
-            
-            // Asignación compatible con BigDecimal o Double
-            try {
-                p.setPrecio(new BigDecimal(txtPrecio.getText().trim()));
-            } catch (NoSuchMethodError | Exception ex) {
-                // Si en la entidad el precio es Double
-                // p.setPrecio(Double.parseDouble(txtPrecio.getText().trim()));
-            }
-
-            p.setCategoria(cbxCategoria.getSelectedItem().toString());
-            p.setDisponible(true);
-
-            if (productoController.guardar(p)) {
-                JOptionPane.showMessageDialog(this, "¡Producto registrado en MySQL!");
-                limpiarFormulario();
-                cargarTabla();
-            } else {
-                JOptionPane.showMessageDialog(this, "Error al guardar en la base de datos.", "Error", JOptionPane.ERROR_MESSAGE);
-            }
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Error en los datos: " + ex.getMessage());
-        }
+   private void guardarProducto() {
+    if (txtCodigo.getText().trim().isEmpty() || 
+        txtNombre.getText().trim().isEmpty() || 
+        txtDescripcion.getText().trim().isEmpty() || 
+        txtPrecio.getText().trim().isEmpty()) {
+        
+        JOptionPane.showMessageDialog(this, "Todos los campos son obligatorios.", "Atención", JOptionPane.WARNING_MESSAGE);
+        return;
     }
+
+    try {
+        Producto p = new Producto();
+        p.setCodigo(txtCodigo.getText().trim());
+        p.setNombreProducto(txtNombre.getText().trim());
+        p.setDescripcion(txtDescripcion.getText().trim());
+        
+        // Asignación de precio limpia
+        p.setPrecio(new java.math.BigDecimal(txtPrecio.getText().trim()));
+        p.setCategoria(cbxCategoria.getSelectedItem().toString());
+        p.setDisponible(true);
+
+        if (productoController.guardar(p)) {
+            JOptionPane.showMessageDialog(this, "¡Producto registrado en MySQL!");
+            limpiarFormulario();
+            cargarTabla();
+        } else {
+            JOptionPane.showMessageDialog(this, "No se pudo guardar. Revisa la consola Output de NetBeans para ver el detalle.", "Error SQL", JOptionPane.ERROR_MESSAGE);
+        }
+    } catch (Exception ex) {
+        ex.printStackTrace(); // Imprime la falla completa en la consola de NetBeans
+        JOptionPane.showMessageDialog(this, "Error de datos: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+    }
+}
 
     private void actualizarProducto() {
         if (idSeleccionado == null) {

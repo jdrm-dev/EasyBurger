@@ -17,7 +17,6 @@ public class ProductoController {
         return emf.createEntityManager();
     }
 
-    // 1. CREATE
     public boolean guardar(Producto p) {
         EntityManager em = getEntityManager();
         try {
@@ -34,7 +33,6 @@ public class ProductoController {
         }
     }
 
-    // 2. READ
     public List<Producto> listarTodos() {
         EntityManager em = getEntityManager();
         try {
@@ -44,7 +42,6 @@ public class ProductoController {
         }
     }
 
-    // 3. UPDATE
     public boolean actualizar(Producto p) {
         EntityManager em = getEntityManager();
         try {
@@ -61,7 +58,6 @@ public class ProductoController {
         }
     }
 
-    // 4. DELETE
     public boolean eliminar(int id) {
         EntityManager em = getEntityManager();
         try {

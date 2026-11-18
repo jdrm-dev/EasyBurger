@@ -1,28 +1,20 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.easyburger.modelo;
 
-import jakarta.persistence.Basic;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Lob;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.Lob;
+import javax.persistence.NamedQueries;
+import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Collection;
 
-/**
- *
- * @author user
- */
 @Entity
 @Table(name = "producto")
 @NamedQueries({
@@ -41,28 +33,34 @@ public class Producto implements Serializable {
     @Basic(optional = false)
     @Column(name = "id_producto")
     private Integer idProducto;
+    
     @Basic(optional = false)
     @Column(name = "codigo")
     private String codigo;
+    
     @Basic(optional = false)
     @Column(name = "nombre_producto")
     private String nombreProducto;
+    
     @Basic(optional = false)
     @Lob
     @Column(name = "descripcion")
     private String descripcion;
-    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
+    
     @Basic(optional = false)
     @Column(name = "precio")
     private BigDecimal precio;
+    
     @Basic(optional = false)
     @Column(name = "categoria")
     private String categoria;
+    
     @Basic(optional = false)
     @Column(name = "disponible")
     private boolean disponible;
-    @OneToMany(mappedBy = "idProducto")
-    private Collection<DetallePedido> detallePedidoCollection;
+    
+   // @OneToMany(mappedBy = "idProducto")
+    //private Collection<DetallePedido> detallePedidoCollection;
 
     public Producto() {
     }
@@ -137,13 +135,13 @@ public class Producto implements Serializable {
         this.disponible = disponible;
     }
 
-    public Collection<DetallePedido> getDetallePedidoCollection() {
-        return detallePedidoCollection;
-    }
+    //public Collection<DetallePedido> getDetallePedidoCollection() {
+    //    return detallePedidoCollection;
+    //}
 
-    public void setDetallePedidoCollection(Collection<DetallePedido> detallePedidoCollection) {
-        this.detallePedidoCollection = detallePedidoCollection;
-    }
+    //public void setDetallePedidoCollection(Collection<DetallePedido> detallePedidoCollection) {
+      //  this.detallePedidoCollection = detallePedidoCollection;
+    //}
 
     @Override
     public int hashCode() {
@@ -154,7 +152,6 @@ public class Producto implements Serializable {
 
     @Override
     public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
         if (!(object instanceof Producto)) {
             return false;
         }
@@ -169,5 +166,4 @@ public class Producto implements Serializable {
     public String toString() {
         return "com.easyburger.modelo.Producto[ idProducto=" + idProducto + " ]";
     }
-    
 }
