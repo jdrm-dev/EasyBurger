@@ -5,7 +5,7 @@
   <persistence-unit name="com.mycompany_EasyBurger_jar_1.0-SNAPSHOTPU" transaction-type="RESOURCE_LOCAL">
     <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
     
-    <!-- REGISTRO DE TODAS LAS ENTIDADES DEL MODELO -->
+    <!-- entidades -->
     <class>com.easyburger.modelo.Producto</class>
     <class>com.easyburger.modelo.Usuario</class>
     <class>com.easyburger.modelo.DetallePedido</class>
