@@ -1,0 +1,4 @@
+com\easyburger\jsp\modelo\Producto.class
+com\easyburger\jsp\controlador\ProductoController.class
+com\easyburger\jsp\EasyburgerJspApplication.class
+com\easyburger\jsp\repositorio\ProductoRepository.class

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxiburger - Productos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="icon" th:href="@{/img/LOG.jpeg}">
+    <style>
+        .crud-panel { max-width: 1100px; margin: 24px auto; padding: 20px; background: #fff; border-radius: 8px; }
+        .crud-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .crud-form input, .crud-form select, .crud-form button { padding: 8px; }
+        .crud-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        .crud-table th, .crud-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img th:src="@{/img/LOG.jpeg}" alt="logo" width="120px">
+        <h1>MAXIBURGER</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="../home/IndexHome.html">Inicio</a></li>
+            <li><a th:href="@{/productos}">Menú</a></li>
+            <li><a href="../control_calidad/index.html">Control de calidad</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <div class="contenedor-">
+                <h2>Nuestro Menú</h2>
+                <h3>Explora nuestra deliciosa seleccion de hamburguesas</h3>
+            </div>
+
+            <div class="contenedor-productos">
+                <div class="card-producto">
+                    <img th:src="@{/img/maxiclasica.jpg}" alt="MaxiClasica">
+                    <h3>MaxiClásica</h3>
+                    <p><strong>Ingredientes:</strong> Carne artesanal, queso cheddar, lechuga, tomate, cebolla, salsa especial, papas chips</p>
+                    <p><strong>Precio:</strong> $ 15.000 cop</p>
+                    <button type="button" onclick="comprar()">🛒 Agregar al Carrito</button>
+                </div>
+
+                <div class="card-producto">
+                    <img th:src="@{/img/maxipicosa.jpg}" alt="MaxiPicosa">
+                    <h3>MaxiPicosa</h3>
+                    <p><strong>Ingredientes:</strong> Doble carne, queso americano, salsa BBQ picante, jalapeños, tocineta, cebolla caramelizada</p>
+                    <p><strong>Precio:</strong> $ 18.000 cop</p>
+                    <button type="button" onclick="comprar()">🛒 Agregar al Carrito</button>
+                </div>
+
+                <div class="card-producto">
+                    <img th:src="@{/img/maxiclasica.jpg}" alt="MaxiBombon">
+                    <h3>MaxiBombon</h3>
+                    <p><strong>Ingredientes:</strong> Pan brioche, carne artesanal, queso cheddar, salsa tártara especial, pepinillos, tomate fresco, cebolla crispy.</p>
+                    <p><strong>Precio:</strong> $ 22.000 cop</p>
+                    <button type="button" onclick="comprar()">🛒 Agregar al Carrito</button>
+                </div>
+
+                <div class="card-producto">
+                    <img th:src="@{/img/maxiclasica.jpg}" alt="MaxiMister">
+                    <h3>MaxiMister</h3>
+                    <p><strong>Ingredientes:</strong> Pollo apanado, queso suizo, salsa miel mostaza, lechuga fresca, tomate cherry, tocineta crocante, cebolla grille.</p>
+                    <p><strong>Precio:</strong> $ 25.000 cop</p>
+                    <button type="button" onclick="comprar()">🛒 Agregar al Carrito</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="crud-panel">
+            <h2 th:text="${producto != null and producto.idProducto != null ? 'Editar Producto' : 'Registrar Producto (BD)'}">Registrar Producto (BD)</h2>
+
+            <form class="crud-form" th:action="@{/productos/guardar}" th:object="${producto}" method="post">
+                <input type="hidden" th:field="*{idProducto}" />
+                <input type="text" th:field="*{codigo}" placeholder="Código (ej. PROD-01)" required />
+                <input type="text" th:field="*{nombreProducto}" placeholder="Nombre del producto" required />
+                <input type="text" th:field="*{descripcion}" placeholder="Descripción / Ingredientes" required />
+                <input type="number" step="0.01" th:field="*{precio}" placeholder="Precio" required />
+                <select th:field="*{categoria}">
+                    <option value="Hamburguesas">Hamburguesas</option>
+                    <option value="Bebidas">Bebidas</option>
+                    <option value="Adiciones">Adiciones</option>
+                    <option value="Combos">Combos</option>
+                    <option value="Postres">Postres</option>
+                </select>
+                <button type="submit">Guardar</button>
+                <a th:if="${producto != null and producto.idProducto != null}" th:href="@{/productos}">Cancelar</a>
+            </form>
+
+            <h3>Productos registrados en base de datos</h3>
+            <table class="crud-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Precio</th>
+                        <th>Categoría</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${productos}">
+                        <td th:text="${p.idProducto}"></td>
+                        <td th:text="${p.codigo}"></td>
+                        <td th:text="${p.nombreProducto}"></td>
+                        <td th:text="${p.descripcion}"></td>
+                        <td th:text="${p.precio}"></td>
+                        <td th:text="${p.categoria}"></td>
+                        <td>
+                            <a th:href="@{/productos/editar/{id}(id=${p.idProducto})}">Editar</a>
+                            <a th:href="@{/productos/eliminar/{id}(id=${p.idProducto})}"
+                               onclick="return confirm('¿Eliminar este producto?');">Eliminar</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <div class="contenedor-footer">
+            <div class="footer-columna">
+                <h3>Maxiburger</h3>
+                <p>Tu mejor opción en hamburguesas</p>
+            </div>
+
+            <div class="footer-columna">
+                <h3>Enlaces rapidos</h3>
+                <p><a href="1">Inicio</a></p>
+                <p><a th:href="@{/productos}">Menu</a></p>
+                <p><a href="1">Mis Pedidos</a></p>
+            </div>
+
+            <div class="footer-columna">
+                <h3>Contacto</h3>
+                <p><a href="https://maps.google.com/?q=Bogotá, Colombia" target="_blank">📍 Bogotá, Colombia</a></p>
+                <p><a href="https://www.whatsapp.com/">📞 3216546548</a></p>
+                <p><a href="mailto:maxiburger@gmail.com">✉️ maxiburger@gmail.com</a></p>
+            </div>
+        </div>
+
+        <hr>
+
+        <p class="copyrigth">
+            © 2026 MaxiBurger. Todos los derechos reservados.
+        </p>
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>
