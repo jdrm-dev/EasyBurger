@@ -1,7 +1,8 @@
 <template>
   <div class="login-wrapper">
     <div class="login-card">
-      <h2>Iniciar sesión - EasyBurger</h2>
+      <span class="badge">Acceso al sistema</span>
+      <h2>Iniciar sesión · EasyBurger</h2>
 
       <form @submit.prevent="iniciarSesion">
         <div class="campo">
@@ -73,66 +74,96 @@ export default {
 .login-wrapper {
   display: flex;
   justify-content: center;
-  padding: 30px 16px;
+  padding: 36px 16px;
 }
 
 .login-card {
   width: 100%;
-  max-width: 380px;
+  max-width: 390px;
   background: #ffffff;
-  border: 1px solid #d9dee7;
-  border-radius: 6px;
-  padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eddcc8;
+  border-top: 5px solid #c62828;
+  border-radius: 10px;
+  padding: 26px 24px;
+  box-shadow: 0 6px 18px rgba(43, 33, 24, 0.08);
+}
+
+.badge {
+  display: inline-block;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
 }
 
 h2 {
-  margin-top: 0;
-  margin-bottom: 20px;
+  margin: 0 0 20px;
   font-size: 1.35rem;
+  color: #2b2118;
+  text-align: left;
 }
 
 .campo {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-bottom: 14px;
+  margin-bottom: 15px;
 }
 
 label {
   font-weight: 600;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
   font-size: 0.92rem;
+  color: #3e2723;
 }
 
 input {
   width: 100%;
   box-sizing: border-box;
-  padding: 8px 10px;
-  border: 1px solid #b8c2cc;
-  border-radius: 4px;
+  padding: 9px 11px;
+  border: 1px solid #d6c3ad;
+  border-radius: 6px;
   font-size: 0.95rem;
+  color: #2b2118;
+  background-color: #fffdfa;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #c62828;
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.14);
 }
 
 .btn-login {
   width: 100%;
-  padding: 9px 12px;
-  background-color: #0d6efd;
+  padding: 10px 12px;
+  background-color: #c62828;
   color: #ffffff;
   border: none;
-  border-radius: 4px;
-  font-weight: 600;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.98rem;
   cursor: pointer;
-  margin-top: 6px;
+  margin-top: 8px;
+  transition: background-color 0.2s ease;
 }
 
 .btn-login:hover {
-  background-color: #0b5ed7;
+  background-color: #a31d1d;
 }
 
 .error {
-  color: #dc3545;
+  color: #b91c1c;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 8px 10px;
   font-size: 0.88rem;
-  margin: 6px 0 10px;
+  margin: 6px 0 12px;
+  text-align: left;
 }
 </style>

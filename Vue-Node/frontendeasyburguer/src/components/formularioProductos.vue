@@ -35,10 +35,10 @@
       </div>
 
       <div class="acciones">
-        <button type="submit" class="btn">Guardar</button>
-        <button type="button" class="btn" @click="eliminar">Eliminar</button>
-        <button type="button" class="btn" @click="actualizar">Actualizar</button>
-        <button type="button" class="btn" @click="consultar">Consultar</button>
+        <button type="submit" class="btn btn-guardar">Guardar</button>
+        <button type="button" class="btn btn-actualizar" @click="actualizar">Actualizar</button>
+        <button type="button" class="btn btn-consultar" @click="consultar">Consultar</button>
+        <button type="button" class="btn btn-eliminar" @click="eliminar">Eliminar</button>
       </div>
     </form>
   </div>
@@ -159,10 +159,12 @@ export default {
 
 <style scoped>
 .card {
-  background: #ffffff;
-  border: 1px solid #d9dee7;
-  border-radius: 6px;
-  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #eddcc8;
+  border-top: 5px solid #c62828;
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(43, 33, 24, 0.08);
 }
 
 h2 {
@@ -170,6 +172,7 @@ h2 {
   margin-top: 0;
   margin-bottom: 18px;
   font-size: 1.35rem;
+  color: #2b2118;
 }
 
 .campo {
@@ -181,18 +184,29 @@ h2 {
 
 label {
   font-weight: 600;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
   font-size: 0.92rem;
+  color: #3e2723;
 }
 
 input,
 select {
   width: 100%;
   max-width: 340px;
-  padding: 7px 10px;
-  border: 1px solid #b8c2cc;
-  border-radius: 4px;
+  padding: 8px 10px;
+  border: 1px solid #d6c3ad;
+  border-radius: 6px;
   font-size: 0.92rem;
+  color: #2b2118;
+  background-color: #fffdfa;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #c62828;
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.14);
 }
 
 .acciones {
@@ -206,16 +220,49 @@ select {
 .btn {
   width: 100%;
   max-width: 340px;
-  padding: 8px 12px;
-  background-color: #0d6efd;
-  color: #ffffff;
+  padding: 9px 12px;
   border: none;
-  border-radius: 4px;
-  font-weight: 600;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-.btn:hover {
-  background-color: #0b5ed7;
+.btn-guardar {
+  background-color: #c62828;
+  color: #ffffff;
+}
+
+.btn-guardar:hover {
+  background-color: #a31d1d;
+}
+
+.btn-actualizar {
+  background-color: #f59e0b;
+  color: #2b2118;
+}
+
+.btn-actualizar:hover {
+  background-color: #d97706;
+}
+
+.btn-consultar {
+  background-color: #fff8ee;
+  color: #3e2723;
+  border: 1px solid #d6c3ad;
+}
+
+.btn-consultar:hover {
+  background-color: #fef3c7;
+}
+
+.btn-eliminar {
+  background-color: #4a2c24;
+  color: #ffffff;
+}
+
+.btn-eliminar:hover {
+  background-color: #2b1813;
 }
 </style>

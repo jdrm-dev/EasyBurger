@@ -45,13 +45,15 @@ export default {
 
 <style scoped>
 .vista-productos {
-  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 16px;
 }
 
 .grid-principal {
   display: grid;
   grid-template-columns: 1fr 1.6fr;
-  gap: 20px;
+  gap: 24px;
   align-items: start;
 }
 

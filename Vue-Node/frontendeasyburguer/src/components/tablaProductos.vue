@@ -65,10 +65,12 @@ export default {
 
 <style scoped>
 .card {
-  background: #ffffff;
-  border: 1px solid #d9dee7;
-  border-radius: 6px;
-  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #eddcc8;
+  border-top: 5px solid #f59e0b;
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(43, 33, 24, 0.08);
 }
 
 h2 {
@@ -76,6 +78,7 @@ h2 {
   margin-top: 0;
   margin-bottom: 18px;
   font-size: 1.35rem;
+  color: #2b2118;
 }
 
 .tabla-wrapper {
@@ -85,34 +88,43 @@ h2 {
 table {
   width: 100%;
   border-collapse: collapse;
+  border-radius: 6px;
+  overflow: hidden;
 }
 
 th,
 td {
-  border: 1px solid #cfd6df;
-  padding: 8px 10px;
+  border: 1px solid #eddcc8;
+  padding: 9px 11px;
   text-align: left;
   font-size: 0.9rem;
 }
 
 thead th {
-  background-color: #0d6efd;
+  background-color: #c62828;
   color: #ffffff;
+  font-weight: 700;
 }
 
 tbody tr {
-  background-color: #0d6efd;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #2b2118;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #fffbf5;
 }
 
 tbody tr:hover {
-  background-color: #0b5ed7;
+  background-color: #fef3c7;
 }
 
 .vacio {
-  background-color: #f8f9fa;
-  color: #495057;
+  background-color: #fffbf5;
+  color: #5c493e;
   text-align: center;
+  font-weight: 500;
 }
 </style>
