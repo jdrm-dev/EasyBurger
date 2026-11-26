@@ -1,0 +1,7 @@
+name: easyburger-web
+type: java
+build:
+  commands:
+    - ./mvnw clean install
+outputDirectory: target
+start: java -jar target/easyburger-web-0.0.1-SNAPSHOT.jar
